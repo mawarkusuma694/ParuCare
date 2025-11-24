@@ -1,58 +1,130 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# ParuCare
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk manajemen kesehatan paru dan TBC (Tuberculosis) yang membantu pengguna dalam screening gejala, reminder minum obat, konsultasi dengan petugas kesehatan, edukasi, dan pemantauan perkembangan pengobatan.
 
-## About Laravel
+## Fitur Utama
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. **Cek Gejala Mandiri (Self-Screening)**
+   - Pengguna menjawab pertanyaan tentang durasi batuk dan gejala lain
+   - Aplikasi memberikan hasil: Risiko Rendah / Risiko Sedang / Risiko Tinggi
+   - Memberikan saran kapan harus ke Puskesmas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+2. **Reminder Minum Obat (Obat TBC 6 Bulan)**
+   - Pengingat harian untuk minum obat TBC
+   - Alarm jika lupa minum obat
+   - Tracking progres pengobatan harian
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+3. **Telekonsultasi / Chat dengan Petugas Kesehatan**
+   - Fitur konsultasi ringan
+   - **Terhubung ke WhatsApp** untuk konsultasi langsung
+   - Kirim keluhan atau bertanya gejala
 
-## Learning Laravel
+4. **Fitur Edukasi TBC**
+   - Cara penularan
+   - Cara pencegahan
+   - Mitos & Fakta
+   - Video edukasi singkat
+   - Cara etika batuk yang benar
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+5. **Lokasi Faskes / Puskesmas Terdekat**
+   - Menampilkan lokasi pelayanan TBC
+   - Jam buka dan nomor kontak
+   - Rekomendasi tempat pemeriksaan dahak / rontgen
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+6. **Pemantauan Perkembangan Pasien (Treatment Dashboard)**
+   - Status 6 bulan pengobatan
+   - Progress bulan ke berapa
+   - Tanda bahaya yang harus diperhatikan
+   - Lembar kendali (monitoring sheet)
 
-## Laravel Sponsors
+## Teknologi
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+- **Framework**: Laravel 12
+- **Frontend**: Tailwind CSS 4
+- **Database**: MySQL
+- **PHP**: 8.2+
 
-### Premium Partners
+## Instalasi
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. Clone repository
+```bash
+git clone [repository-url]
+cd ParuCare
+```
 
-## Contributing
+2. Install dependencies
+```bash
+composer install
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Setup environment
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+4. Konfigurasi database di `.env`:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=parucare
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. **Konfigurasi WhatsApp** (Penting!)
+Tambahkan di file `.env`:
+```env
+WHATSAPP_NUMBER=6281234567890
+```
+**Format nomor**: Tanpa tanda `+`, contoh: `6281234567890` (untuk nomor +62 812-3456-7890)
 
-## Security Vulnerabilities
+6. Jalankan migrasi
+```bash
+php artisan migrate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. Build assets
+```bash
+npm run build
+# atau untuk development
+npm run dev
+```
+
+8. Jalankan server
+```bash
+php artisan serve
+```
+
+## Konfigurasi WhatsApp
+
+Untuk mengaktifkan fitur konsultasi via WhatsApp:
+
+1. Buka file `.env`
+2. Tambahkan atau edit baris berikut:
+```env
+WHATSAPP_NUMBER=6281234567890
+```
+3. Ganti `6281234567890` dengan nomor WhatsApp petugas kesehatan (format: tanpa +, tanpa spasi, tanpa tanda hubung)
+4. Simpan file dan refresh aplikasi
+
+**Contoh format nomor:**
+- Nomor: +62 812-3456-7890
+- Format di .env: `6281234567890`
+
+## Struktur Database
+
+- `users` - Data pengguna
+- `screenings` - Hasil screening gejala
+- `medications` - Data pengobatan
+- `medication_logs` - Log minum obat
+- `consultations` - Data konsultasi
+- `consultation_messages` - Pesan konsultasi
+- `education_contents` - Konten edukasi
+- `faskes` - Data fasilitas kesehatan
+- `treatments` - Data pengobatan dan monitoring
 
 ## License
 
